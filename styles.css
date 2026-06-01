@@ -260,8 +260,8 @@ input.score.filled { border-color: var(--lime); background: rgba(183, 214, 86, 0
   display: flex;
   align-items: stretch;
   width: 100%;
-  min-width: 700px;        /* minimum usable width */
-  overflow-x: auto;        /* horizontal scroll only on tiny screens */
+  min-width: 860px;        /* ensure bracket scrolls internally before page does */
+  overflow-x: auto;        /* horizontal scroll on narrower screens */
 }
 
 /* Each half fills remaining space equally */
@@ -277,14 +277,15 @@ input.score.filled { border-color: var(--lime); background: rgba(183, 214, 86, 0
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-width: 90px;
+  min-width: 108px;
   overflow: visible;       /* allow pseudo-element arms to bleed into gap */
 }
 
 .round-title {
   font-family: "FWC2026", "Archivo", sans-serif; font-weight: 800; text-transform: uppercase;
-  letter-spacing: 0.05em; font-size: 10px; color: var(--lime); text-align: center;
-  height: 22px; line-height: 22px; flex-shrink: 0;
+  letter-spacing: 0.03em; font-size: 10px; color: var(--lime); text-align: center;
+  height: 24px; line-height: 24px; flex-shrink: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 /* ── Bracket pairs ── */
@@ -344,13 +345,13 @@ input.score.filled { border-color: var(--lime); background: rgba(183, 214, 86, 0
 /* ── Center column ── */
 .bk-center {
   flex-shrink: 0;
-  width: 160px;
+  width: 172px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 0 6px;
+  padding: 0 8px;
 }
 .bk-center .match { width: 100%; }
 .bk-center .round-title { width: 100%; margin-top: 4px; }
@@ -379,9 +380,10 @@ input.score.filled { border-color: var(--lime); background: rgba(183, 214, 86, 0
 .match .mlabel {
   font-size: 7.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;
   padding: 1px 2px 3px; display: flex; justify-content: space-between; align-items: center;
+  min-width: 0;
 }
-.match .mlabel span:first-child { font-weight: 900; font-size: 9.5px; color: var(--lime); }
-.match .mlabel span:last-child  { font-size: 7px; color: var(--muted); }
+.match .mlabel span:first-child { font-weight: 900; font-size: 9.5px; color: var(--lime); flex-shrink: 0; }
+.match .mlabel span:last-child  { font-size: 8px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-left: 3px; }
 
 .slot {
   display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px;
